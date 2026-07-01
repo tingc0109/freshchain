@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshChain — Student Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D1117;--panel:#161B22;--border:#30363D;--text:#E6EDF3;--muted:#7D8590;--green:#3FB950;--red:#F85149;--blue:#58A6FF;--beef:#E06C2B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh;padding:20px 16px}
+.screen{display:none;max-width:560px;margin:0 auto}.screen.active{display:block}
+.logo{text-align:center;margin-bottom:28px}
+.logo-icon{font-size:44px}.logo-title{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;margin-top:6px}
+.logo-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:16px}
+label{display:block;font-size:11px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;margin-bottom:5px}
+input,select{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 14px;font-size:14px;font-family:'Inter',sans-serif;outline:none;margin-bottom:14px;color-scheme:dark}
+input:focus,select:focus{border-color:var(--beef)}
+.code-inp{font-family:'JetBrains Mono',monospace;font-size:28px;letter-spacing:8px;text-align:center;padding:14px;text-transform:uppercase}
+.pw-inp{font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:5px;text-align:center}
+.btn{display:block;width:100%;background:var(--beef);color:#0D1117;border:none;border-radius:8px;padding:12px;font-size:15px;font-weight:700;font-family:'Space Grotesk',sans-serif;cursor:pointer;transition:opacity .15s}
+.btn:hover{opacity:.88}.btn:disabled{background:var(--border);color:var(--muted);cursor:not-allowed;opacity:1}
+.btn-green{background:var(--green)}.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text);width:auto;padding:8px 14px;font-size:12px}
+.hash-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;padding:3px 9px;border-radius:5px;border:1px solid;letter-spacing:1px}
+.tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:20px}
+.tab{background:none;border:none;padding:9px 18px;color:var(--muted);cursor:pointer;font-size:14px;font-family:'Space Grotesk',sans-serif;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s}
+.tab.active{color:var(--beef);border-bottom-color:var(--beef);font-weight:700}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-bottom:18px}
+.fg{}.fg-full{grid-column:1/-1}
+.info-box{border-radius:8px;padding:14px;margin-bottom:14px}
+.box-success{background:#0D2D0D;border:1px solid #3FB95044}
+.box-wait{background:#0D1A2D;border:1px solid #58A6FF44}
+.box-hash{border-radius:8px;padding:14px;margin-bottom:18px;border:1px solid}
+.chain-block{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px}
+.chain-arrow{text-align:center;color:var(--border);font-size:18px;margin:4px 0}
+.data-pill{display:inline-block;background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:2px 8px;font-size:11px;margin:2px;color:var(--text)}
+.err{color:var(--red);font-size:13px;margin-bottom:10px;min-height:18px}
+.wait-center{text-align:center;padding:32px 10px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.pulse{animation:pulse 2s infinite}
+@media(max-width:400px){.field-grid{grid-template-columns:1fr}.fg-full{grid-column:1}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="s-login" class="screen active">
+  <div class="logo"><div class="logo-icon">🥩⛓️</div><div class="logo-title">FreshChain</div>
+    <div class="logo-sub">Alberta Beef · Blockchain Traceability · Student Portal</div></div>
+  <div class="card">
+    <label>Room Code (from your instructor)</label>
+    <input id="inp-room" class="code-inp" placeholder="XXXX" maxlength="4" autocomplete="off">
+    <label>Your Password (printed on your role card)</label>
+    <input id="inp-pw" class="pw-inp" placeholder="e.g. C2" maxlength="3" autocomplete="off">
+    <div class="err" id="login-err"></div>
+    <button class="btn" onclick="doLogin()">Join Session →</button>
+  </div>
+  <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:8px">FreshChain v2.0 · University of Alberta Supply Chain Simulation</p>
+</div>
+
+<!-- WAIT -->
+<div id="s-wait" class="screen">
+  <div class="logo"><div class="logo-icon">🥩⛓️</div><div class="logo-title">FreshChain</div></div>
+  <div class="card">
+    <div class="wait-center">
+      <div style="font-size:48px" class="pulse">⏳</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;margin:14px 0 8px" id="wait-title">Waiting…</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.65" id="wait-sub"></div>
+    </div>
+    <div class="info-box box-wait">
+      <div style="font-size:10px;color:var(--blue);letter-spacing:1px;margin-bottom:4px">YOUR ROLE</div>
+      <div style="font-weight:700;font-size:15px" id="wait-role"></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px" id="wait-hint"></div>
+    </div>
+    <p class="pulse" style="text-align:center;font-size:12px;color:var(--muted)" id="wait-status">Checking for updates…</p>
+  </div>
+</div>
+
+<!-- FORM -->
+<div id="s-form" class="screen">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:2px" id="form-crumb"></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:5px">
+        <span style="font-size:30px" id="form-emoji"></span>
+        <div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px" id="form-name"></div>
+          <div style="font-size:12px;color:var(--muted)" id="form-tag"></div></div>
+      </div>
+    </div>
+    <button class="btn btn-outline" onclick="resetLogin()">← Exit</button>
+  </div>
+  <div class="tabs">
+    <button class="tab active" id="t-form" onclick="showTab('form')">📋 My Form</button>
+    <button class="tab" id="t-chain" onclick="showTab('chain')">⛓️ Team Chain</button>
+  </div>
+  <div id="tab-form">
+    <div id="prev-hash-box" style="display:none;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:14px">
+      <div style="font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:6px">RECEIVED FROM PREVIOUS STAGE — their hash becomes your prevHash</div>
+      <span class="hash-tag" id="prev-hash-val"></span>
+    </div>
+    <div class="field-grid" id="form-fields"></div>
+    <div class="box-hash" id="hash-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div style="font-size:10px;letter-spacing:1px" id="hash-label">LIVE HASH PREVIEW</div>
+        <span class="hash-tag" id="live-hash">????-????</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.5">Your data fingerprint, computed in real time. Change any field above — watch it change. Once submitted, this hash is permanently locked.</div>
+    </div>
+    <button class="btn" id="submit-btn" onclick="doSubmit()">🔒 Submit to Blockchain</button>
+    <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:8px" id="submit-hint"></p>
+  </div>
+  <div id="tab-chain" style="display:none"><div id="chain-container"><p style="text-align:center;color:var(--muted);padding:40px">Loading chain…</p></div></div>
+</div>
+
+<!-- SUCCESS -->
+<div id="s-success" class="screen">
+  <div class="logo"><div class="logo-icon">🔒</div><div class="logo-title">Block Submitted!</div></div>
+  <div class="card">
+    <div class="info-box box-success">
+      <div style="color:var(--green);font-weight:700;font-size:16px;margin-bottom:5px">✓ Permanently recorded on the chain</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6">Your data cannot be altered without breaking every subsequent block. This is blockchain immutability.</div>
+    </div>
+    <div style="margin-bottom:16px">
+      <div style="font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:6px">YOUR BLOCK'S HASH</div>
+      <span class="hash-tag" id="success-hash"></span>
+    </div>
+    <button class="btn btn-green" onclick="showTab('chain');show('s-form')">View Full Team Chain →</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+// ═══════════════════════════════════════════════════════════
+// ⚙️  PASTE YOUR FIREBASE CONFIG HERE (Step 4 of setup guide)
+// ═══════════════════════════════════════════════════════════
+const firebaseConfig = {
+  apiKey: "AIzaSyD8wBLvPx60e4aVIitVpzT-vtW2fzi6zyQ",
+  authDomain: "freshchain-simulation.firebaseapp.com",
+  databaseURL: "https://freshchain-simulation-default-rtdb.firebaseio.com",
+  projectId: "freshchain-simulation",
+  storageBucket: "freshchain-simulation.firebasestorage.app",
+  messagingSenderId: "619428610294",
+  appId: "1:619428610294:web:f6730553101e0edfdf6cd7"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+const ROLES=[
+  {id:'rancher',    label:'Rancher',            emoji:'🐄',color:'#E06C2B',tag:'Origin · Alberta Ranch',
+   fields:[{id:'ranchName',l:'Ranch Name',w:1},{id:'location',l:'Location'},{id:'breed',l:'Cattle Breed'},
+           {id:'headCount',l:'Head Count'},{id:'avgWeight',l:'Avg Weight (kg)'},{id:'feedType',l:'Feed Type'},
+           {id:'harvestDate',l:'Harvest Date'},{id:'healthCert',l:'Health Certificate ID',w:1}]},
+  {id:'inspector',  label:'CFIA Inspector',      emoji:'🔬',color:'#3FB950',tag:'Food Safety · CFIA Certified',
+   fields:[{id:'inspName',l:'Inspector Name',w:1},{id:'facilityId',l:'Facility ID'},{id:'inspDate',l:'Inspection Date'},
+           {id:'cfiaGrade',l:'CFIA Grade'},{id:'ecoliTest',l:'E. coli Test'},{id:'salmonella',l:'Salmonella Test'},
+           {id:'certNo',l:'Certificate No.',w:1},{id:'notes',l:'Notes',w:1}]},
+  {id:'transporter',label:'Transporter',         emoji:'🚛',color:'#58A6FF',tag:'Cold Chain · Farm to DC',
+   fields:[{id:'company',l:'Transport Company',w:1},{id:'truckId',l:'Truck / Vehicle ID'},{id:'departure',l:'Departure Date'},
+           {id:'origin',l:'Origin',w:1},{id:'destination',l:'Destination',w:1},
+           {id:'setTemp',l:'Setpoint Temp (°C)'},{id:'actTemp',l:'Actual Temp (°C)'},{id:'arrival',l:'Arrival Date'}]},
+  {id:'distributor',label:'Distribution Center', emoji:'🏭',color:'#D2A8FF',tag:'Processing & Packaging · JBS Canada',
+   fields:[{id:'facilityName',l:'Facility Name',w:1},{id:'recDate',l:'Received Date'},
+           {id:'condition',l:'Condition on Arrival',w:1},{id:'tempArr',l:'Temp on Arrival (°C)'},
+           {id:'procType',l:'Processing Type',w:1},{id:'batchId',l:'Batch ID',w:1},{id:'units',l:'Units Packaged'}]},
+  {id:'retailer',   label:'Retailer (Walmart)',  emoji:'🛒',color:'#F0C040',tag:'Edmonton/Calgary Shelf · Final Stop',
+   fields:[{id:'storeName',l:'Store Name',w:1},{id:'storeId',l:'Store ID'},{id:'recDate',l:'Received Date'},
+           {id:'condCheck',l:'Condition Check'},{id:'price',l:'Price per kg ($)'},{id:'bestBefore',l:'Best Before Date'},
+           {id:'shelf',l:'Shelf / Section',w:1},{id:'units',l:'Units on Shelf'}]}
+];
+
+function computeHash(data,prev){
+  const s=JSON.stringify(data)+(prev||'GENESIS');
+  let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))&0xFFFFFFFF;
+  h>>>=0;const x=h.toString(16).toUpperCase().padStart(8,'0');return x.slice(0,4)+'-'+x.slice(4,8);
+}
+
+let ST={room:'',team:'',ri:-1,data:{},prevHash:'GENESIS',submitted:false,tab:'form',unsubWait:null,unsubChain:null};
+let teamBlocks={};
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+
+function showTab(t){
+  ST.tab=t;
+  document.getElementById('tab-form').style.display=t==='form'?'block':'none';
+  document.getElementById('tab-chain').style.display=t==='chain'?'block':'none';
+  document.getElementById('t-form').className='tab'+(t==='form'?' active':'');
+  document.getElementById('t-chain').className='tab'+(t==='chain'?' active':'');
+  if(t==='chain')renderChain();
+}
+
+function resetLogin(){
+  if(ST.unsubWait)ST.unsubWait();
+  if(ST.unsubChain)ST.unsubChain();
+  ST={room:'',team:'',ri:-1,data:{},prevHash:'GENESIS',submitted:false,tab:'form',unsubWait:null,unsubChain:null};
+  teamBlocks={};show('s-login');
+}
+
+function parsePw(pw){
+  const u=pw.toUpperCase().trim();
+  if(u.length<2)return null;
+  const t=u[0],n=parseInt(u[1]);
+  if(!'ABCDEFGH'.includes(t)||isNaN(n)||n<1||n>5)return null;
+  return{team:t,ri:n-1};
+}
+
+async function doLogin(){
+  const room=document.getElementById('inp-room').value.toUpperCase().trim();
+  const pw=document.getElementById('inp-pw').value.trim();
+  const err=document.getElementById('login-err');
+  err.textContent='';
+  if(room.length!==4){err.textContent='Room code must be exactly 4 letters.';return;}
+  const p=parsePw(pw);
+  if(!p){err.textContent='Invalid password — use format like A1, C2, H5.';return;}
+  const snap=await db.ref('sessions/'+room+'/meta').get();
+  if(!snap.exists()){err.textContent='Session not found. Check the room code with your instructor.';return;}
+  ST.room=room;ST.team=p.team;ST.ri=p.ri;ST.data={};ST.submitted=false;
+  const bSnap=await db.ref('sessions/'+room+'/teams/'+p.team+'/'+ROLES[p.ri].id).get();
+  if(bSnap.exists()){ST.submitted=true;ST.data=bSnap.val().data||{};}
+  await setupForm();
+  show('s-form');
+  if(ST.submitted)showTab('chain');
+}
+
+async function checkTurn(){
+  if(ST.ri===0){await setupForm();show('s-form');return;}
+  const prevId=ROLES[ST.ri-1].id;
+  const ref=db.ref('sessions/'+ST.room+'/teams/'+ST.team+'/'+prevId);
+  const snap=await ref.get();
+  if(snap.exists()){await setupForm();show('s-form');}
+  else{
+    showWait();
+    const handler=ref.on('value',s=>{if(s.exists()){ref.off('value',handler);setupForm().then(()=>show('s-form'));}});
+    ST.unsubWait=()=>ref.off('value',handler);
+  }
+}
+
+function showWait(){
+  const role=ROLES[ST.ri],prev=ROLES[ST.ri-1];
+  document.getElementById('wait-title').textContent='Waiting for Team '+ST.team+' '+prev.label+'…';
+  document.getElementById('wait-sub').textContent=prev.label+' must submit their block first. This page checks automatically every few seconds.';
+  document.getElementById('wait-role').textContent=role.emoji+' Team '+ST.team+' · '+role.label;
+  document.getElementById('wait-hint').textContent='Password: '+ST.team+(ST.ri+1)+' · You will be redirected automatically when it is your turn.';
+  show('s-wait');
+  let d=0;const id=setInterval(()=>{d=(d+1)%4;const el=document.getElementById('wait-status');if(el)el.textContent='Checking for updates'+'.'.repeat(d);else clearInterval(id);},800);
+}
+
+async function setupForm(){
+  const role=ROLES[ST.ri];
+  document.getElementById('form-crumb').textContent='ROOM · '+ST.room+' · TEAM '+ST.team;
+  document.getElementById('form-emoji').textContent=role.emoji;
+  document.getElementById('form-name').textContent=role.label;document.getElementById('form-name').style.color=role.color;
+  document.getElementById('form-tag').textContent=role.tag;
+  document.getElementById('t-form').style.color=role.color;
+  document.getElementById('hash-label').style.color=role.color;
+  document.getElementById('hash-box').style.borderColor=role.color+'44';
+
+  // Build fields
+  const fc=document.getElementById('form-fields');fc.innerHTML='';
+  role.fields.forEach(f=>{
+    const d=document.createElement('div');d.className='fg'+(f.w?' fg-full':'');
+    const lb=document.createElement('label');lb.textContent=f.l;d.appendChild(lb);
+    const ip=document.createElement('input');ip.type='text';ip.id='f-'+f.id;
+    ip.placeholder='Enter from your role card';ip.style.marginBottom='0';
+    ip.value=ST.data[f.id]||'';
+    if(ST.submitted){ip.disabled=true;ip.style.opacity='.6';}
+    ip.addEventListener('input',e=>{ST.data[f.id]=e.target.value;refreshHash();});
+    d.appendChild(ip);fc.appendChild(d);
+  });
+
+  // PrevHash
+  if(ST.ri>0){
+    const pSnap=await db.ref('sessions/'+ST.room+'/teams/'+ST.team+'/'+ROLES[ST.ri-1].id).get();
+    if(pSnap.exists()){
+      const pb=pSnap.val();ST.prevHash=pb.hash;
+      const ph=document.getElementById('prev-hash-val');
+      ph.textContent=pb.hash;ph.style.background=ROLES[ST.ri-1].color+'22';
+      ph.style.color=ROLES[ST.ri-1].color;ph.style.borderColor=ROLES[ST.ri-1].color+'55';
+      document.getElementById('prev-hash-box').style.display='block';
+    }
+  }else{ST.prevHash='GENESIS';document.getElementById('prev-hash-box').style.display='none';}
+
+  refreshHash();
+  if(ST.submitted){
+    const sb=document.getElementById('submit-btn');sb.disabled=true;sb.textContent='✓ Already Submitted';
+    document.getElementById('submit-hint').textContent='Your block is permanently locked in the chain.';
+  }
+  startChainListener();
+}
+
+function refreshHash(){
+  const hash=computeHash({team:ST.team,role:ROLES[ST.ri].id,data:ST.data},ST.prevHash);
+  const el=document.getElementById('live-hash');el.textContent=hash;
+  el.style.background=ROLES[ST.ri].color+'22';el.style.color=ROLES[ST.ri].color;el.style.borderColor=ROLES[ST.ri].color+'55';
+  ST.currentHash=hash;
+  if(!ST.submitted){
+    const filled=Object.values(ST.data).filter(v=>v&&v.toString().trim()).length;
+    const need=Math.ceil(ROLES[ST.ri].fields.length/2);
+    document.getElementById('submit-btn').disabled=filled<need;
+    document.getElementById('submit-hint').textContent=filled<need?'Fill in at least '+need+' fields to submit.':'';
+  }
+}
+
+async function doSubmit(){
+  const role=ROLES[ST.ri];
+  const hash=computeHash({team:ST.team,role:role.id,data:ST.data},ST.prevHash);
+  const block={teamLetter:ST.team,roleId:role.id,roleLabel:role.label,roleEmoji:role.emoji,
+                roleIndex:ST.ri,timestamp:new Date().toISOString(),data:ST.data,prevHash:ST.prevHash,hash};
+  const btn=document.getElementById('submit-btn');btn.disabled=true;btn.textContent='Submitting…';
+  try{
+    await db.ref('sessions/'+ST.room+'/teams/'+ST.team+'/'+role.id).set(block);
+    ST.submitted=true;
+    const sh=document.getElementById('success-hash');
+    sh.textContent=hash;sh.style.background=role.color+'22';sh.style.color=role.color;sh.style.borderColor=role.color+'55';
+    show('s-success');
+  }catch(e){btn.disabled=false;btn.textContent='🔒 Submit to Blockchain';alert('Error: '+e.message);}
+}
+
+function startChainListener(){
+  if(ST.unsubChain)ST.unsubChain();
+  const ref=db.ref('sessions/'+ST.room+'/teams/'+ST.team);
+  const handler=ref.on('value',snap=>{teamBlocks=snap.val()||{};if(ST.tab==='chain')renderChain();});
+  ST.unsubChain=()=>ref.off('value',handler);
+}
+
+function renderChain(){
+  const c=document.getElementById('chain-container');
+  const roleIds=['rancher','inspector','transporter','distributor','retailer'];
+  let h='<div class="chain-block" style="text-align:center"><div style="font-size:22px">⛓️</div>';
+  h+='<div style="font-family:\'JetBrains Mono\';font-size:11px;color:var(--muted);margin:4px 0">GENESIS BLOCK</div>';
+  h+='<span class="hash-tag" style="background:#30363D22;color:var(--muted);border-color:var(--border)">GENESIS</span></div>';
+  roleIds.forEach((rid,idx)=>{
+    const role=ROLES[idx],blk=teamBlocks[rid],isMe=ST.ri===idx;
+    h+='<div class="chain-arrow">↓</div>';
+    if(blk){
+      h+=`<div class="chain-block" style="border-color:${role.color}44">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <span style="font-size:22px">${role.emoji}</span>
+          <div style="flex:1"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:${role.color}">${role.label}${isMe?' <span style="font-size:11px">(you)</span>':''}</div>
+          <div style="font-size:10px;color:var(--muted)">${blk.timestamp?new Date(blk.timestamp).toLocaleString():''}</div></div>
+          <span style="font-size:10px;color:var(--green);background:#3FB95018;padding:2px 7px;border-radius:4px;border:1px solid #3FB95033;font-weight:700">✓ VALID</span>
+        </div>
+        <div style="margin-bottom:10px">${Object.entries(blk.data||{}).map(([k,v])=>`<span class="data-pill"><span style="color:var(--muted)">${k}:</span> ${v}</span>`).join('')}</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <div><div style="font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:3px">PREV HASH</div>
+            <span class="hash-tag" style="font-size:11px;background:var(--panel);color:var(--muted);border-color:var(--border)">${blk.prevHash}</span></div>
+          <span style="color:var(--border)">→</span>
+          <div><div style="font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:3px">THIS BLOCK</div>
+            <span class="hash-tag" style="font-size:11px;background:${role.color}18;color:${role.color};border-color:${role.color}44">${blk.hash}</span></div>
+        </div></div>`;
+    }else{
+      h+=`<div class="chain-block" style="border-style:dashed;text-align:center;opacity:.5">
+        <div style="font-size:22px">${role.emoji}</div>
+        <div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:4px">${Object.keys(teamBlocks).length===idx?'AWAITING YOUR INPUT':'PENDING'}</div>
+        <div style="font-size:12px;color:var(--muted)">${role.label}</div></div>`;
+    }
+  });
+  c.innerHTML=h;
+}
+
+document.getElementById('inp-room').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');});
+document.getElementById('inp-pw').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,3);});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('s-login').classList.contains('active'))doLogin();});
+</script>
+</body></html>
