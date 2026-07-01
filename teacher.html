@@ -10,53 +10,66 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh;padding:20px 16px}
 .screen{display:none;max-width:1100px;margin:0 auto}.screen.active{display:block}
-.logo{text-align:center;margin-bottom:24px}
+.logo{text-align:center;margin-bottom:22px}
 .logo-icon{font-size:36px}.logo-title{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;margin-top:4px}
 .logo-sub{font-size:12px;color:var(--muted);margin-top:2px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:16px}
 label{display:block;font-size:11px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;margin-bottom:5px}
 input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 14px;font-size:14px;font-family:'Inter',sans-serif;outline:none;margin-bottom:14px;color-scheme:dark}
 input:focus{border-color:var(--beef)}
-.btn{display:inline-block;background:var(--beef);color:#0D1117;border:none;border-radius:8px;padding:11px 22px;font-size:14px;font-weight:700;font-family:'Space Grotesk',sans-serif;cursor:pointer;transition:opacity .15s}
-.btn:hover{opacity:.88}.btn-blue{background:var(--blue)}.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
-.btn-sm{padding:7px 14px;font-size:12px}.btn-red{background:var(--red)}
+.btn{display:inline-block;background:var(--beef);color:#0D1117;border:none;border-radius:8px;padding:11px 22px;font-size:14px;font-weight:700;font-family:'Space Grotesk',sans-serif;cursor:pointer;transition:opacity .15s;text-decoration:none}
+.btn:hover{opacity:.88}.btn-blue{background:var(--blue)}.btn-green{background:var(--green)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}.btn-red{background:var(--red);color:#fff}
+.btn-sm{padding:7px 14px;font-size:12px}.btn-xs{padding:5px 10px;font-size:11px}
 .hash-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 8px;border-radius:4px;border:1px solid;letter-spacing:1px}
-
-/* DASHBOARD */
 .dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px}
 .room-code-big{font-family:'JetBrains Mono',monospace;font-size:42px;font-weight:700;color:var(--beef);letter-spacing:8px;line-height:1}
-.progress-grid{width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13px}
+.progress-grid{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:13px}
 .progress-grid th{background:#1C2333;color:var(--muted);padding:10px 8px;text-align:center;font-size:11px;letter-spacing:.5px;border:1px solid var(--border);font-family:'Space Grotesk',sans-serif}
 .progress-grid td{padding:8px 6px;border:1px solid var(--border);text-align:center;vertical-align:middle}
 .team-label{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px}
 .cell-done{background:#0D2D0D;cursor:pointer;transition:background .15s}.cell-done:hover{background:#1A3D1A}
-.cell-next{background:#1A2D1A;border-color:#3FB95044!important}
-.cell-locked{background:var(--bg);opacity:.5}
-.cell-problem{border-color:var(--red)!important}
-.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
-
-/* MODAL */
-.modal-backdrop{display:none;position:fixed;inset:0;background:#0007;z-index:100;overflow-y:auto;padding:20px}
+.cell-next{background:#1A2D0D}.cell-locked{background:var(--bg);opacity:.45}
+.cell-problem{border-color:var(--red)!important;background:#2D0D0D!important}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#000a;z-index:100;overflow-y:auto;padding:20px}
 .modal-backdrop.open{display:block}
 .modal{background:var(--panel);border:1px solid var(--border);border-radius:12px;max-width:620px;margin:40px auto;padding:24px;position:relative}
 .modal-close{position:absolute;top:14px;right:14px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer}
 .data-pill{display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:2px 8px;font-size:11px;margin:2px;color:var(--text)}
-
-/* SCENARIOS */
+.data-pill-bad{background:#2D0D0D!important;border-color:var(--red)!important;color:var(--red)!important;font-weight:700!important}
+.info-box{border-radius:8px;padding:12px;margin-bottom:12px}
+.box-red{background:#2D0D0D;border:1px solid #F8514944}
+.box-green{background:#0D2D0D;border:1px solid #3FB95044}
+.box-blue{background:#0D1A2D;border:1px solid #58A6FF44}
+.box-gold{background:#2D2200;border:1px solid #D4A01744}
 .scenario-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px}
 .scenario-card.revealed{border-color:var(--red)}
-.chain-block-sm{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;font-size:12px}
-.info-box{border-radius:8px;padding:12px;margin-bottom:12px}
-.box-red{background:#2D0D0D;border:1px solid var(--red)44}
-.box-green{background:#0D2D0D;border:1px solid var(--green)44}
-.box-blue{background:#0D1A2D;border:1px solid var(--blue)44}
 
-@media(max-width:700px){.room-code-big{font-size:28px;letter-spacing:4px}}
+/* ── INVESTIGATION SCREEN ── */
+.inv-header{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.inv-chain{display:flex;flex-direction:column;gap:0;max-width:680px;margin:0 auto}
+.inv-block{border-radius:12px;overflow:hidden;margin-bottom:0;opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.inv-block.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.inv-block-head{padding:14px 18px;display:flex;align-items:center;gap:12px}
+.inv-block-body{padding:14px 18px;border-top:1px solid rgba(255,255,255,.08)}
+.inv-connector{text-align:center;font-size:22px;color:var(--border);margin:6px 0;transition:color .4s}
+.inv-connector.arrow-normal{color:var(--green)}
+.inv-connector.arrow-broken{color:var(--red)}
+.inv-connector.arrow-found{color:var(--red)}
+.problem-flash{animation:flash 1s ease 3}
+@keyframes flash{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 4px #F8514988}}
+.inv-ctrl{display:flex;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+.step-indicator{display:flex;gap:6px;align-items:center;justify-content:center;margin-bottom:16px}
+.step-dot{width:10px;height:10px;border-radius:50%;background:var(--border);transition:background .3s}
+.step-dot.done{background:var(--green)}.step-dot.current{background:var(--beef)}.step-dot.problem{background:var(--red)}
+.verdict-box{background:var(--panel);border:2px solid var(--red);border-radius:12px;padding:22px;text-align:center;margin-top:20px;display:none}
+.verdict-box.visible{display:block;animation:flash 1.2s ease 2}
+@media(max-width:700px){.room-code-big{font-size:28px;letter-spacing:4px}.inv-block-head{padding:12px 14px}.inv-block-body{padding:12px 14px}}
 </style>
 </head>
 <body>
 
-<!-- SETUP SCREEN -->
+<!-- ── SETUP ── -->
 <div id="s-setup" class="screen active">
   <div class="logo"><div class="logo-icon">📊⛓️</div><div class="logo-title">FreshChain — Instructor Dashboard</div>
     <div class="logo-sub">Alberta Beef Blockchain Traceability Simulation</div></div>
@@ -75,28 +88,25 @@ input:focus{border-color:var(--beef)}
   </div>
 </div>
 
-<!-- DASHBOARD SCREEN -->
+<!-- ── DASHBOARD ── -->
 <div id="s-dash" class="screen">
-  <!-- Header bar -->
   <div class="dash-header">
     <div>
       <div style="font-size:11px;color:var(--muted);font-family:'JetBrains Mono';letter-spacing:2px">ROOM CODE — share with students</div>
       <div class="room-code-big" id="dash-room"></div>
     </div>
     <div style="text-align:right">
-      <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Student URL to share:</div>
-      <div id="student-url" style="font-family:'JetBrains Mono';font-size:12px;color:var(--blue);word-break:break-all;max-width:320px"></div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Student URL:</div>
+      <div id="student-url" style="font-family:'JetBrains Mono';font-size:11px;color:var(--blue);word-break:break-all;max-width:300px"></div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn btn-sm btn-outline" onclick="show('s-scenarios')">🎯 Scenarios</button>
       <button class="btn btn-sm btn-outline" onclick="show('s-setup')">← New Session</button>
     </div>
   </div>
-
-  <!-- Summary bar -->
   <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">
     <div class="card" style="padding:12px 18px;margin:0;flex:1;min-width:120px;text-align:center">
-      <div style="font-size:24px;font-weight:700;color:var(--green)" id="count-complete">0</div>
+      <div style="font-size:24px;font-weight:700;color:var(--green)" id="count-blocks">0</div>
       <div style="font-size:11px;color:var(--muted)">Blocks Submitted</div>
     </div>
     <div class="card" style="padding:12px 18px;margin:0;flex:1;min-width:120px;text-align:center">
@@ -104,53 +114,86 @@ input:focus{border-color:var(--beef)}
       <div style="font-size:11px;color:var(--muted)">Complete Chains</div>
     </div>
     <div class="card" style="padding:12px 18px;margin:0;flex:1;min-width:120px;text-align:center">
-      <div style="font-size:24px;font-weight:700" id="count-teams">8</div>
-      <div style="font-size:11px;color:var(--muted)">Total Teams</div>
-    </div>
-    <div class="card" style="padding:12px 18px;margin:0;flex:1;min-width:180px;text-align:center">
-      <div style="font-size:11px;color:var(--muted);margin-bottom:4px">LAST UPDATE</div>
-      <div style="font-size:13px;font-family:'JetBrains Mono'" id="last-update">—</div>
+      <div style="font-size:24px;font-weight:700" id="last-upd">—</div>
+      <div style="font-size:11px;color:var(--muted)">Last Update</div>
     </div>
   </div>
-
-  <!-- Progress grid -->
   <div class="card" style="padding:16px;overflow-x:auto">
-    <table class="progress-grid" id="dash-grid">
-      <thead>
-        <tr>
-          <th style="width:70px">Team</th>
-          <th>🐄 Rancher</th>
-          <th>🔬 Inspector</th>
-          <th>🚛 Transporter</th>
-          <th>🏭 DC</th>
-          <th>🛒 Retailer</th>
-          <th>Status</th>
-        </tr>
-      </thead>
+    <table class="progress-grid">
+      <thead><tr>
+        <th style="width:70px">Team</th>
+        <th>🐄 Rancher</th><th>🔬 Inspector</th><th>🚛 Transporter</th><th>🏭 DC</th><th>🛒 Retailer</th>
+        <th>Chain</th><th style="width:100px">Investigate</th>
+      </tr></thead>
       <tbody id="dash-body"></tbody>
     </table>
-    <p style="font-size:11px;color:var(--muted);margin-top:8px">Click any green cell to view that block's data. ⚠️ = known problem stage (teacher view only).</p>
+    <p style="font-size:11px;color:var(--muted);margin-top:8px">Click any ✓ cell to see that block's data · Click <strong>🔍 Investigate</strong> to open the trace-back investigation view · ⚠️ marks are visible to instructor only</p>
   </div>
 </div>
 
-<!-- SCENARIOS SCREEN -->
+<!-- ── SCENARIOS ── -->
 <div id="s-scenarios" class="screen">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px">
     <div>
       <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px">🎯 Classroom Scenarios</div>
-      <div style="font-size:13px;color:var(--muted);margin-top:2px">Pick one to reveal — or use all as debrief. Room: <span style="font-family:'JetBrains Mono';color:var(--beef)" id="scen-room"></span></div>
+      <div style="font-size:13px;color:var(--muted);margin-top:2px">Room: <span style="font-family:'JetBrains Mono';color:var(--beef)" id="scen-room"></span> · Pick one to run, or use all at debrief</div>
     </div>
-    <button class="btn btn-outline btn-sm" onclick="show('s-dash')">← Dashboard</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-sm btn-outline" onclick="show('s-dash')">← Dashboard</button>
+    </div>
   </div>
-
-  <!-- Round 1 callout -->
   <div class="info-box box-blue" style="margin-bottom:20px">
-    <div style="font-weight:700;font-size:14px;margin-bottom:6px">📢 Round 1 Script — Traditional Supply Chain (No Blockchain)</div>
-    <div style="font-size:13px;line-height:1.7;color:var(--text)">"Before we look at the blockchain data, imagine it is 2012. Each of you keeps your own records — no shared system. Three customers in Edmonton are hospitalized with E. coli O157:H7 after eating Alberta beef from a Walmart store. Health Canada calls you. <strong>Which batch? Which farm? Which stage failed?</strong> You have your own records — and nothing else. Go."<br><br>
-    <em style="color:var(--muted)">[Give groups 3-4 minutes to try to trace the contamination using only their own printed card. They cannot. Then transition to Round 2.]</em></div>
+    <div style="font-weight:700;font-size:14px;margin-bottom:6px">📢 Round 1 Script — Before Blockchain</div>
+    <div style="font-size:13px;line-height:1.7">"It is September 2012. Each team keeps only their own records — no shared system. Three customers in Edmonton are hospitalized with E. coli O157:H7 after eating Alberta beef from a Walmart store. Health Canada is calling every stage of the supply chain. <strong>Which batch? Which farm? Which stage failed?</strong> You have your printed card — and nothing else."<br>
+    <em style="color:var(--muted)">[Give groups 3–4 minutes to try to trace the contamination. They cannot. Then move to Round 2 and open the simulation.]</em></div>
+  </div>
+  <div id="scenarios-list"></div>
+</div>
+
+<!-- ── INVESTIGATION ── -->
+<div id="s-invest" class="screen">
+  <div class="inv-header">
+    <div>
+      <div style="font-size:11px;color:var(--muted);font-family:'JetBrains Mono';letter-spacing:2px;margin-bottom:4px">CHAIN INVESTIGATION MODE</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px" id="inv-title">Team — · Tracing back…</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:2px" id="inv-sub"></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-sm btn-outline" onclick="show('s-dash')">← Dashboard</button>
+      <button class="btn btn-sm btn-outline" onclick="show('s-scenarios')">🎯 Scenarios</button>
+    </div>
   </div>
 
-  <div id="scenarios-list"></div>
+  <!-- Step dots -->
+  <div class="step-indicator" id="step-dots"></div>
+
+  <!-- Instruction banner -->
+  <div id="inv-banner" class="info-box box-gold" style="max-width:680px;margin:0 auto 18px">
+    <div style="font-weight:700;font-size:13px;margin-bottom:4px" id="banner-title">🔍 Start the investigation</div>
+    <div style="font-size:13px;line-height:1.5" id="banner-body"></div>
+  </div>
+
+  <!-- Chain blocks (revealed one at a time, Retailer first) -->
+  <div class="inv-chain" id="inv-chain"></div>
+
+  <!-- Verdict -->
+  <div class="verdict-box" id="verdict-box" style="max-width:680px;margin:20px auto 0">
+    <div style="font-size:36px;margin-bottom:12px">🚨</div>
+    <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:var(--red);margin-bottom:8px" id="verdict-title"></div>
+    <div style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:16px" id="verdict-body"></div>
+    <div class="info-box box-green" style="text-align:left;margin-bottom:0">
+      <div style="font-size:11px;color:var(--green);letter-spacing:1px;margin-bottom:4px">BLOCKCHAIN'S ROLE</div>
+      <div style="font-size:13px;line-height:1.6" id="verdict-blockchain"></div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="inv-ctrl">
+    <button class="btn btn-outline btn-sm" id="btn-prev" onclick="invStep(-1)" style="display:none">← Back</button>
+    <button class="btn btn-sm" id="btn-next" onclick="invStep(1)">Trace Back ←</button>
+    <button class="btn btn-green btn-sm" id="btn-restart" onclick="invRestart()" style="display:none">↺ Restart Trace</button>
+  </div>
+  <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:10px" id="inv-step-label"></div>
 </div>
 
 <!-- BLOCK DETAIL MODAL -->
@@ -179,160 +222,371 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 
-const ROLE_IDS=['rancher','inspector','transporter','distributor','retailer'];
-const ROLE_LABELS=['Rancher','CFIA Inspector','Transporter','Distribution Center','Retailer'];
-const ROLE_EMOJIS=['🐄','🔬','🚛','🏭','🛒'];
-const ROLE_COLORS=['#E06C2B','#3FB950','#58A6FF','#D2A8FF','#F0C040'];
-const TEAMS=['A','B','C','D','E','F','G','H'];
+// ─── constants ────────────────────────────────────────────
+const ROLE_IDS    = ['rancher','inspector','transporter','distributor','retailer'];
+const ROLE_LABELS = ['Rancher','CFIA Inspector','Transporter','Distribution Center','Retailer (Walmart)'];
+const ROLE_EMOJIS = ['🐄','🔬','🚛','🏭','🛒'];
+const ROLE_COLORS = ['#E06C2B','#3FB950','#58A6FF','#D2A8FF','#F0C040'];
+const TEAMS = ['A','B','C','D','E','F','G','H'];
+const TEAM_COLORS = ['#E06C2B','#3FB950','#58A6FF','#D2A8FF','#F0C040','#58A6FF','#E06C2B','#D4A017'];
 
-// Teacher-only: which teams have problems and where
-const PROBLEMS={
-  'B':{ri:0,type:'⚠️ Expired Health Cert',hint:'Health Cert ID: AB-HC-2024-0891 (year 2024)'},
-  'C':{ri:1,type:'🚨 E. coli FAIL passed',hint:'E. coli Test: FAIL — cert issued anyway'},
-  'E':{ri:2,type:'⚠️ Cold Chain Failure',hint:'Actual Temp: 9.4°C vs setpoint 2°C'},
-  'F':{ri:3,type:'⚠️ Poor Condition Processed',hint:'Condition: "Poor — flagged", still processed'},
-  'H':{ri:4,type:'⚠️ Expired Product Shelved',hint:'Received June 9, Best Before June 7'}
+const PROBLEMS = {
+  'B':{ri:0, flagFields:['Health Certificate ID'], hint:'Health Cert: AB-HC-2024-0891 (year 2024 — expired)'},
+  'C':{ri:1, flagFields:['E. coli Test'], hint:'E. coli Test: FAIL — certificate issued under "supervisor override"'},
+  'E':{ri:2, flagFields:['Actual Temp (°C)','Actual Temp Logged (°C)'], hint:'Actual Temp: 9.4°C vs Setpoint 2°C — refrigeration failure'},
+  'F':{ri:3, flagFields:['Condition on Arrival'], hint:'Condition: "Poor — flagged" — product processed without quarantine'},
+  'H':{ri:4, flagFields:['Best Before Date','Received Date'], hint:'Received June 9, Best Before June 7 — sold 2 days expired'}
 };
 
-const SCENARIOS=[
-  {title:'Scenario 1 — Inspector Failure (MAIN)',icon:'🚨',
-   team:'C',store:'Walmart Supercentre Edmonton West (WM-YEG-2871)',
-   announce:'Three customers at Walmart Edmonton West tested positive for E. coli O157:H7. They all consumed Alberta beef purchased in the last 48 hours. Health Canada needs to trace the source.',
-   trace:'Retailer WM-YEG-2871 → Batch JBS-20250606-C001 (DC) → Transporter AB-338-TK (normal temps ✓) → Inspector CFIA-AB-0055 → E. coli Test: FAIL — certificate issued under "supervisor override"',
-   lesson:'The inspection record was always there. In the traditional system, it was buried in the inspector\'s own files. In the blockchain: visible in seconds. Mirrors the 2012 XL Foods case where CFIA inspectors failed to act on six prior warnings.',
-   color:'#F85149'},
-  {title:'Scenario 2 — Cold Chain Failure',icon:'🌡️',
-   team:'E',store:'Walmart Supercentre Edmonton Windermere (WM-YEG-4102)',
-   announce:'Customers at Windermere Walmart reported ground beef with an unusual odour and two cases of gastroenteritis. The best-before date had not passed.',
-   trace:'Retailer WM-YEG-4102 → Batch JBS-20250606-E001 (arrived "Fair", 8.1°C) → Transporter AB-772-TK → Actual Temp: 9.4°C vs Setpoint 2°C. Driver noted temperature alarm at hour 4 — and continued the delivery.',
-   lesson:'The product was safe when it left the farm and passed inspection. The cold chain broke in transit. Blockchain made the temperature log immutable — the driver cannot now claim the alarm never happened.',
-   color:'#58A6FF'},
-  {title:'Scenario 3 — DC Processes Compromised Product',icon:'🏭',
-   team:'F',store:'Walmart Supercentre Calgary South (WM-YYC-3358)',
-   announce:'Multiple customers at Calgary South Walmart complained about ground beef that spoiled before its best-before date. Lab tests suggest pre-existing microbial load above acceptable limits.',
-   trace:'Retailer WM-YYC-3358 → Batch JBS-20250605-F001 → DC received "Poor — flagged", Temp 5.2°C on arrival. Protocol required quarantine. Instead: processed and packaged.',
-   lesson:'The DC\'s own record documents the failure. In a paper-based system, that record could be altered or "lost." The blockchain entry is permanent — the decision to process flagged product is on the ledger forever.',
-   color:'#D2A8FF'},
-  {title:'Scenario 4 — Retail Compliance',icon:'🛒',
-   team:'H',store:'Walmart Supercentre Calgary East (WM-YYC-2219)',
-   announce:'A customer at Calgary East Walmart purchased beef labelled "Best Before June 7" — but their receipt shows June 9. They are threatening a lawsuit. Store management claims the dates match.',
-   trace:'Retailer WM-YYC-2219 → Received Date: June 9 → Best Before Date: June 7. Received two days after expiry. Shelved at $19.99/kg (discounted). Condition check recorded as PASS.',
-   lesson:'The retailer\'s own submission — timestamped and immutable — shows the discrepancy. They cannot now claim a clerical error. The blockchain is also the audit trail.',
-   color:'#F0C040'},
-  {title:'Scenario 5 — Documentation Gap',icon:'📋',
-   team:'B',store:'Walmart Supercentre Calgary North (WM-YYC-1892)',
-   announce:'Health Canada is auditing Alberta beef traceability records. A routine check at Calgary North Walmart raises a flag: the health certificate on file for Batch JBS-20250604-B001 appears to be from a prior year.',
-   trace:'Retailer WM-YYC-1892 → Batch JBS-20250604-B001 → Rancher Prairie Wind Beef → Health Certificate ID: AB-HC-2024-0891 (year 2024, now expired). Inspector James Park logged the cert number but did not verify its validity date.',
-   lesson:'Subtle documentation failures are invisible without traceability. The blockchain shows what was submitted — and when. The cert year discrepancy is visible immediately. Good for a discussion on verification vs. record-keeping.',
-   color:'#D4A017'}
+const SCENARIOS = [
+  {title:'Scenario 1 — Inspector Failure',icon:'🚨',color:'#F85149',team:'C',
+   announce:'Three customers at Walmart Supercentre Edmonton West were hospitalized with E. coli O157:H7. All purchased Alberta beef in the last 48 hours. The store ID on their receipts: WM-YEG-2871.',
+   storeHint:'Search the Retailer blocks for Store ID: WM-YEG-2871 → Team C',
+   verdict:'Inspector Mike Torres (CFIA-AB-0055) recorded E. coli Test: FAIL — then issued the certificate anyway under a "supervisor override." The contaminated beef entered the supply chain with a valid-looking certificate.',
+   blockchain:'In the traditional system, this note was buried in the inspector\'s own file. On the blockchain: the FAIL result and the override note are permanently recorded and visible to every downstream stage — retailer, DC, transporter, and regulator — the moment the block was submitted.'},
+  {title:'Scenario 2 — Cold Chain Failure',icon:'🌡️',color:'#58A6FF',team:'E',
+   announce:'Customers at Walmart Supercentre Edmonton Windermere reported ground beef with an unusual odour and two cases of gastroenteritis. The best-before date had not yet passed. Store ID: WM-YEG-4102.',
+   storeHint:'Search Retailer blocks for Store ID: WM-YEG-4102 → Team E',
+   verdict:'Transporter AB-772-TK (Northern Haul Inc.) logged an actual temperature of 9.4°C against a setpoint of 2°C. A refrigeration alarm triggered at hour 4. The driver continued delivery. Bacterial growth during transit caused the illness.',
+   blockchain:'The temperature log is immutable. The driver cannot now claim the alarm never happened, or that temps were within range. The DC\'s "Fair" condition-on-arrival note further corroborates. Blockchain created an unbroken audit trail across two separate organisations.'},
+  {title:'Scenario 3 — DC Processes Flagged Product',icon:'🏭',color:'#D2A8FF',team:'F',
+   announce:'Multiple customers at Walmart Supercentre Calgary South complained about ground beef that spoiled before its best-before date. Lab tests suggest pre-existing contamination above acceptable limits. Store ID: WM-YYC-3358.',
+   storeHint:'Search Retailer blocks for Store ID: WM-YYC-3358 → Team F',
+   verdict:'The Distribution Center (JBS Canada) received the product with Condition on Arrival: "Poor — flagged" and a temperature of 5.2°C. Protocol required quarantine. Instead, the product was processed, packaged, and shipped to retail.',
+   blockchain:'The DC\'s own submitted block documents the decision to process flagged product. In a paper system, this record can be misfiled, altered, or claimed as a data entry error. The blockchain entry is timestamped and permanent.'},
+  {title:'Scenario 4 — Retail Compliance',icon:'🛒',color:'#F0C040',team:'H',
+   announce:'A customer at Walmart Supercentre Calgary East purchased beef with a Best Before label reading June 7 — but their receipt is dated June 9. The store claims the dates match. Store ID: WM-YYC-2219.',
+   storeHint:'Search Retailer blocks for Store ID: WM-YYC-2219 → Team H',
+   verdict:'The retailer\'s own block shows Received Date: June 9 and Best Before Date: June 7. The beef was received two days after expiry and shelved at a discounted price of $19.99/kg with the shelf location listed as "Aisle 3 — Clearance Meats."',
+   blockchain:'The retailer cannot deny the discrepancy — their own submission, timestamped at entry, shows the mismatch. The blockchain is simultaneously the receipt, the audit trail, and the evidence.'},
+  {title:'Scenario 5 — Documentation Gap',icon:'📋',color:'#D4A017',team:'B',
+   announce:'A routine Health Canada audit of Alberta beef traceability records flags a concern: a health certificate on file for a Calgary North Walmart batch appears to reference a prior year. Store ID: WM-YYC-1892.',
+   storeHint:'Search Retailer blocks for Store ID: WM-YYC-1892 → Team B',
+   verdict:'The Rancher (Prairie Wind Beef) submitted Health Certificate ID: AB-HC-2024-0891 — a 2024 certificate, now expired. The CFIA Inspector (James Park) logged the cert number but did not verify its validity date, approving the product.',
+   blockchain:'The cert ID has always been visible to every downstream participant on the blockchain. A smart contract or automated rule could have flagged the 2024 year instantly, preventing the product from advancing to the next block.'}
 ];
 
-let ROOM='',sessionData={};
+// ─── state ────────────────────────────────────────────────
+let ROOM = '', sessionData = {};
+let invTeam = '', invStep_n = 0;
+// Investigation shows blocks in REVERSE: Retailer → DC → Transport → Inspector → Rancher
+const INV_ORDER = [4,3,2,1,0]; // indices into ROLE_IDS (retailer first)
 
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+// ─── nav ─────────────────────────────────────────────────
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
 
-function genCode(){const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';return Array.from({length:4},()=>c[Math.floor(Math.random()*c.length)]).join('');}
+function genCode(){
+  const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  return Array.from({length:4},()=>c[Math.floor(Math.random()*c.length)]).join('');
+}
 
+// ─── session ─────────────────────────────────────────────
 async function createSession(){
-  const code=genCode();
+  const code = genCode();
   await db.ref('sessions/'+code+'/meta').set({createdAt:new Date().toISOString(),active:true});
-  ROOM=code;
+  ROOM = code;
   startDashboard();
 }
-
 async function rejoinSession(){
-  const code=document.getElementById('inp-rejoin').value.toUpperCase().trim();
+  const code = document.getElementById('inp-rejoin').value.toUpperCase().trim();
   if(code.length!==4){alert('Enter a 4-letter room code.');return;}
-  const snap=await db.ref('sessions/'+code+'/meta').get();
+  const snap = await db.ref('sessions/'+code+'/meta').get();
   if(!snap.exists()){alert('Session not found.');return;}
-  ROOM=code;startDashboard();
+  ROOM = code;
+  startDashboard();
 }
-
 function startDashboard(){
-  document.getElementById('dash-room').textContent=ROOM;
-  document.getElementById('scen-room').textContent=ROOM;
-  const base=window.location.href.replace('teacher.html','').replace(/\/$/,'');
-  document.getElementById('student-url').textContent=base+'/student.html';
+  document.getElementById('dash-room').textContent = ROOM;
+  document.getElementById('scen-room').textContent = ROOM;
+  const base = window.location.href.replace(/teacher\.html.*/,'');
+  document.getElementById('student-url').textContent = base+'student.html';
   buildScenariosUI();
   show('s-dash');
-  db.ref('sessions/'+ROOM+'/teams').on('value',snap=>{
-    sessionData=snap.val()||{};
-    document.getElementById('last-update').textContent=new Date().toLocaleTimeString();
+  db.ref('sessions/'+ROOM+'/teams').on('value', snap=>{
+    sessionData = snap.val()||{};
+    document.getElementById('last-upd').textContent = new Date().toLocaleTimeString();
     updateGrid();
   });
 }
 
+// ─── dashboard grid ───────────────────────────────────────
 function updateGrid(){
-  const body=document.getElementById('dash-body');
-  let html='',totalBlocks=0,completeChains=0;
-  TEAMS.forEach(t=>{
-    const teamData=sessionData[t]||{};
-    const prob=PROBLEMS[t];
-    let chainComplete=true;
-    html+=`<tr><td><div class="team-label" style="color:${['#E06C2B','#3FB950','#58A6FF','#D2A8FF','#F0C040','#58A6FF','#E06C2B','#D4A017'][TEAMS.indexOf(t)]}">Team ${t}</div></td>`;
+  const body = document.getElementById('dash-body');
+  let totalBlocks=0, completeChains=0;
+  let html='';
+  TEAMS.forEach((t,ti)=>{
+    const td = sessionData[t]||{};
+    const prob = PROBLEMS[t];
+    let complete = true;
+    html+=`<tr><td><div class="team-label" style="color:${TEAM_COLORS[ti]}">Team ${t}</div></td>`;
     ROLE_IDS.forEach((rid,idx)=>{
-      const blk=teamData[rid];
-      const isProblemCell=prob&&prob.ri===idx;
+      const blk=td[rid];
+      const isProbCell=prob&&prob.ri===idx;
       if(blk){
         totalBlocks++;
-        const cls='cell-done'+(isProblemCell?' cell-problem':'');
-        html+=`<td class="${cls}" onclick="showBlock('${t}','${rid}')" title="Click to view block">
-          <div style="color:var(--green);font-weight:700">✓</div>
-          <div style="font-size:10px;color:var(--muted)">${new Date(blk.timestamp).toLocaleTimeString()}</div>
-          ${isProblemCell?`<div style="font-size:10px;color:var(--red);margin-top:2px">⚠️ CHECK</div>`:''}
+        html+=`<td class="cell-done${isProbCell?' cell-problem':''}" onclick="showBlock('${t}','${rid}')" title="Click to view block">
+          <div style="color:var(--green);font-weight:700;font-size:15px">✓</div>
+          <div style="font-size:9px;color:var(--muted)">${new Date(blk.timestamp).toLocaleTimeString()}</div>
+          ${isProbCell?`<div style="font-size:9px;color:var(--red)">⚠️</div>`:''}
         </td>`;
       }else{
-        chainComplete=false;
-        const submitted=ROLE_IDS.slice(0,idx).every(r=>teamData[r]);
-        const cls=submitted?'cell-next':'cell-locked';
-        html+=`<td class="${cls}"><div style="font-size:11px;color:var(--muted)">${submitted?'⏳ Next':'🔒'}</div></td>`;
+        complete=false;
+        const ready=ROLE_IDS.slice(0,idx).every(r=>td[r]);
+        html+=`<td class="${ready?'cell-next':'cell-locked'}">
+          <div style="font-size:11px;color:var(--muted)">${ready?'⏳':'🔒'}</div>
+        </td>`;
       }
     });
-    if(chainComplete)completeChains++;
-    const status=chainComplete?'<span style="color:var(--green);font-weight:700;font-size:11px">✓ COMPLETE</span>':
-      `<span style="color:var(--muted);font-size:11px">${Object.keys(teamData).length}/5</span>`;
-    html+=`<td>${status}${prob?`<br><span style="font-size:9px;color:var(--red)">${prob.type}</span>`:''}</td></tr>`;
+    if(complete)completeChains++;
+    const allDone=complete;
+    html+=`<td style="font-size:11px">${allDone?'<span style="color:var(--green);font-weight:700">✓ Done</span>':Object.keys(td).length+'/5'}
+      ${prob?`<br><span style="font-size:9px;color:var(--red)">⚠️ ${['Rancher','Inspector','Transport','DC','Retailer'][prob.ri]}</span>`:''}</td>`;
+    html+=`<td><button class="btn btn-xs ${allDone?'btn-red':'btn-outline'}" onclick="openInvestigation('${t}')"
+      ${allDone?'':'style="opacity:.4;cursor:not-allowed"'}>🔍 Investigate</button></td>`;
+    html+='</tr>';
   });
-  body.innerHTML=html;
-  document.getElementById('count-complete').textContent=totalBlocks;
+  document.getElementById('dash-body').innerHTML=html;
+  document.getElementById('count-blocks').textContent=totalBlocks;
   document.getElementById('count-chains').textContent=completeChains;
 }
 
-function showBlock(team,roleId){
+// ─── block modal ─────────────────────────────────────────
+function showBlock(team, roleId){
   const idx=ROLE_IDS.indexOf(roleId);
-  const blk=sessionData[team]?.[roleId];
-  if(!blk){return;}
-  const role={color:ROLE_COLORS[idx],emoji:ROLE_EMOJIS[idx],label:ROLE_LABELS[idx]};
-  const prob=PROBLEMS[team];
-  const isProblemBlock=prob&&prob.ri===idx;
+  const blk=(sessionData[team]||{})[roleId];
+  if(!blk)return;
+  const color=ROLE_COLORS[idx], emoji=ROLE_EMOJIS[idx], label=ROLE_LABELS[idx];
+  const prob=PROBLEMS[team], isProbBlock=prob&&prob.ri===idx;
   let html=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)">
-    <span style="font-size:28px">${role.emoji}</span>
-    <div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:${role.color}">Team ${team} · ${role.label}</div>
+    <span style="font-size:28px">${emoji}</span>
+    <div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:${color}">Team ${team} · ${label}</div>
     <div style="font-size:12px;color:var(--muted)">${new Date(blk.timestamp).toLocaleString()}</div></div></div>`;
-  if(isProblemBlock){
-    html+=`<div class="info-box box-red" style="margin-bottom:14px">
-      <div style="color:var(--red);font-weight:700;margin-bottom:4px">${prob.type}</div>
-      <div style="font-size:12px;line-height:1.5">${prob.hint}</div></div>`;
-  }
-  html+='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">';
+  if(isProbBlock)html+=`<div class="info-box box-red"><div style="color:var(--red);font-weight:700;margin-bottom:4px">⚠️ Problem detected at this stage</div>
+    <div style="font-size:12px">${prob.hint}</div></div>`;
+  html+=`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">`;
   Object.entries(blk.data||{}).forEach(([k,v])=>{
-    const isFlag=isProblemBlock&&(v==='FAIL'||v==='Poor — flagged'||(k.includes('Temp')&&parseFloat(v)>4&&idx===2)||(k==='Health Certificate ID'&&v.includes('2024'))||(k==='Best Before Date'||k==='Received Date'));
-    html+=`<span class="data-pill" style="${isFlag?'background:#2D0D0D;border-color:var(--red);color:var(--red);font-weight:700':''}"><span style="color:var(--muted)">${k}:</span> ${v}</span>`;
+    const bad=isProbBlock&&(prob.flagFields.some(f=>k.includes(f.split(' ')[0]))||
+      (v==='FAIL')||(v==='Poor — flagged')||
+      (k.includes('Temp')&&idx===2&&parseFloat(v)>4)||
+      (k==='Health Certificate ID'&&v.includes('2024'))||
+      (idx===4&&(k==='Best Before Date'||k==='Received Date')));
+    html+=`<span class="data-pill${bad?' data-pill-bad':''}"><span style="color:var(--muted)">${k}:</span> ${v}</span>`;
   });
-  html+='</div>';
-  html+=`<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:12px;border-top:1px solid var(--border)">
+  html+=`</div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:12px;border-top:1px solid var(--border)">
     <div><div style="font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:3px">PREV HASH</div>
       <span class="hash-tag" style="background:var(--bg);color:var(--muted);border-color:var(--border)">${blk.prevHash}</span></div>
     <span style="color:var(--border)">→</span>
-    <div><div style="font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:3px">THIS BLOCK'S HASH</div>
-      <span class="hash-tag" style="background:${role.color}18;color:${role.color};border-color:${role.color}44">${blk.hash}</span></div>
-  </div>`;
+    <div><div style="font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:3px">THIS BLOCK</div>
+      <span class="hash-tag" style="background:${color}18;color:${color};border-color:${color}44">${blk.hash}</span></div></div>`;
   document.getElementById('modal-body').innerHTML=html;
   document.getElementById('modal').classList.add('open');
 }
 function closeModal(){document.getElementById('modal').classList.remove('open');}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target===document.getElementById('modal'))closeModal();});
 
+// ─────────────────────────────────────────────────────────
+// INVESTIGATION MODE
+// Shows blocks in reverse: Retailer → DC → Transport → Inspector → Rancher
+// Teacher clicks "Trace Back ←" to reveal each stage
+// Problem block glows red when revealed
+// ─────────────────────────────────────────────────────────
+function openInvestigation(team){
+  const td = sessionData[team]||{};
+  const allDone = ROLE_IDS.every(r=>td[r]);
+  if(!allDone){alert('Team '+team+'\'s chain is not yet complete.');return;}
+
+  invTeam = team;
+  invStep_n = 0;
+
+  const prob = PROBLEMS[team];
+  const sc = SCENARIOS.find(s=>s.team===team);
+
+  document.getElementById('inv-title').textContent = 'Team '+team+' · Trace-Back Investigation';
+  document.getElementById('inv-sub').textContent = sc ? sc.announce.slice(0,90)+'…' : 'Tracing the chain from retailer back to origin.';
+
+  // Build step dots (5 steps + verdict)
+  const dots = document.getElementById('step-dots');
+  dots.innerHTML = INV_ORDER.map((ri,i)=>`<div class="step-dot" id="dot-${i}" title="${ROLE_LABELS[ri]}"></div>`).join(
+    '<div style="width:20px;height:1px;background:var(--border);margin:0 2px;margin-top:4px"></div>'
+  )+'<div style="width:20px;height:1px;background:var(--border);margin:0 2px;margin-top:4px"></div><div class="step-dot" id="dot-5" title="Verdict"></div>';
+
+  // Build chain container (all blocks hidden initially)
+  const chain = document.getElementById('inv-chain');
+  chain.innerHTML = '';
+
+  INV_ORDER.forEach((roleIdx, stepIdx)=>{
+    const rid = ROLE_IDS[roleIdx];
+    const blk = td[rid];
+    const color = ROLE_COLORS[roleIdx];
+    const isProbBlock = prob && prob.ri === roleIdx;
+
+    // Connector arrow (above each block except first)
+    if(stepIdx > 0){
+      const conn = document.createElement('div');
+      conn.className = 'inv-connector';
+      conn.id = 'conn-'+stepIdx;
+      conn.textContent = '↑';
+      conn.title = 'Tracing back upstream…';
+      chain.appendChild(conn);
+    }
+
+    // Block card
+    const card = document.createElement('div');
+    card.className = 'inv-block';
+    card.id = 'inv-blk-'+stepIdx;
+    card.style.border = `2px solid ${isProbBlock ? 'var(--red)' : color+'44'}`;
+    card.style.background = isProbBlock ? '#2D0D0D' : 'var(--panel)';
+
+    const dataHtml = Object.entries(blk.data||{}).map(([k,v])=>{
+      const bad = isProbBlock && (
+        v==='FAIL' || v==='Poor — flagged' ||
+        (k.includes('Temp')&&roleIdx===2&&parseFloat(v)>4) ||
+        (k==='Health Certificate ID'&&v.includes('2024')) ||
+        (roleIdx===4&&(k==='Best Before Date'||k==='Received Date'))
+      );
+      return `<span class="data-pill${bad?' data-pill-bad':''}"${bad?' title="⚠️ Problem value"':''}>
+        <span style="color:var(--muted)">${k}:</span> ${v}</span>`;
+    }).join('');
+
+    card.innerHTML = `
+      <div class="inv-block-head" style="background:${isProbBlock?'#3D0D0D':color+'18'}">
+        <span style="font-size:28px">${ROLE_EMOJIS[roleIdx]}</span>
+        <div style="flex:1">
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;color:${isProbBlock?'var(--red)':color}">
+            ${isProbBlock?'⚠️ ':''} ${ROLE_LABELS[roleIdx]}
+          </div>
+          <div style="font-size:11px;color:var(--muted)">${new Date(blk.timestamp).toLocaleString()}</div>
+        </div>
+        ${isProbBlock?`<span style="background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:5px">PROBLEM FOUND</span>`:
+          `<span style="background:${color}22;color:${color};border:1px solid ${color}44;font-size:11px;font-weight:700;padding:4px 10px;border-radius:5px">✓ Clear</span>`}
+      </div>
+      <div class="inv-block-body">
+        ${isProbBlock?`<div class="info-box box-red" style="margin-bottom:10px"><div style="font-size:11px;color:var(--red);letter-spacing:1px;margin-bottom:4px">⚠️ PROBLEM DETECTED</div><div style="font-size:13px;font-weight:600">${prob.hint}</div></div>`:''}
+        <div style="margin-bottom:10px">${dataHtml}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)">
+          <div><div style="font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:2px">PREV HASH</div>
+            <span class="hash-tag" style="background:var(--bg);color:var(--muted);border-color:var(--border);font-size:10px">${blk.prevHash}</span></div>
+          <span style="color:var(--border)">→</span>
+          <div><div style="font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:2px">THIS BLOCK</div>
+            <span class="hash-tag" style="background:${isProbBlock?'var(--red)18':''}${color}18;color:${isProbBlock?'var(--red)':color};border-color:${isProbBlock?'var(--red)':color}44;font-size:10px">${blk.hash}</span></div>
+        </div>
+      </div>`;
+    chain.appendChild(card);
+  });
+
+  // Verdict box
+  document.getElementById('verdict-box').style.display='none';
+  document.getElementById('verdict-box').classList.remove('visible');
+  if(sc){
+    document.getElementById('verdict-title').textContent = sc.verdict.split('.')[0]+'.';
+    document.getElementById('verdict-body').textContent = sc.verdict;
+    document.getElementById('verdict-blockchain').textContent = sc.blockchain;
+  }
+
+  // Set banner
+  updateInvBanner(sc, prob);
+
+  // Reset controls
+  document.getElementById('btn-prev').style.display='none';
+  document.getElementById('btn-next').style.display='inline-block';
+  document.getElementById('btn-next').textContent='Start Investigation →';
+  document.getElementById('btn-restart').style.display='none';
+  document.getElementById('inv-step-label').textContent='Showing: Retailer first (complaint origin) · tracing back to Rancher';
+
+  show('s-invest');
+  renderInvStep();
+}
+
+function updateInvBanner(sc, prob){
+  const banTitle = document.getElementById('banner-title');
+  const banBody  = document.getElementById('banner-body');
+  if(invStep_n === 0){
+    banTitle.textContent = '🔍 Start at the point of complaint';
+    banBody.textContent  = sc ? sc.storeHint : 'Click "Start Investigation" to reveal the Retailer block first.';
+  }else if(invStep_n <= INV_ORDER.length){
+    const roleIdx = INV_ORDER[invStep_n-1];
+    const isProbBlock = prob && prob.ri === roleIdx;
+    if(isProbBlock){
+      banTitle.textContent='🚨 Problem found at this stage!';
+      banBody.textContent = prob.hint+' — look at the highlighted field below.';
+      document.getElementById('inv-banner').className='info-box box-red';
+    }else{
+      banTitle.textContent='✓ '+ROLE_LABELS[roleIdx]+' — no anomaly';
+      banBody.textContent='This block looks clean. Continue tracing back upstream.';
+      document.getElementById('inv-banner').className='info-box box-green';
+    }
+  }else{
+    banTitle.textContent='🏁 Investigation complete';
+    banBody.textContent='All five stages examined. See the verdict below.';
+    document.getElementById('inv-banner').className='info-box box-gold';
+  }
+}
+
+function renderInvStep(){
+  // Show all blocks up to invStep_n
+  for(let i=0;i<INV_ORDER.length;i++){
+    const el=document.getElementById('inv-blk-'+i);
+    const cn=document.getElementById('conn-'+i);
+    if(i<invStep_n){el.classList.add('visible');}
+    else{el.classList.remove('visible');}
+    if(cn){cn.style.display=i<invStep_n?'block':'none';}
+  }
+
+  // Step dots
+  const prob=PROBLEMS[invTeam];
+  for(let i=0;i<INV_ORDER.length;i++){
+    const dot=document.getElementById('dot-'+i);
+    if(!dot)continue;
+    const isProbDot=prob&&prob.ri===INV_ORDER[i];
+    if(i<invStep_n)dot.className='step-dot '+(isProbDot?'problem':'done');
+    else if(i===invStep_n)dot.className='step-dot current';
+    else dot.className='step-dot';
+  }
+  const vDot=document.getElementById('dot-5');
+  if(vDot)vDot.className='step-dot'+(invStep_n>INV_ORDER.length?' done':'');
+
+  // Verdict
+  const vbox=document.getElementById('verdict-box');
+  if(invStep_n>INV_ORDER.length){vbox.style.display='block';setTimeout(()=>vbox.classList.add('visible'),50);}
+  else{vbox.style.display='none';vbox.classList.remove('visible');}
+
+  // Controls
+  const btnNext=document.getElementById('btn-next');
+  const btnPrev=document.getElementById('btn-prev');
+  const btnRestart=document.getElementById('btn-restart');
+  btnPrev.style.display=invStep_n>0?'inline-block':'none';
+  btnRestart.style.display=invStep_n>INV_ORDER.length?'inline-block':'none';
+  if(invStep_n===0){btnNext.textContent='Start Investigation →';}
+  else if(invStep_n<=INV_ORDER.length){
+    btnNext.textContent=invStep_n===INV_ORDER.length?'See Verdict →':'Trace Back ←';
+  }else{btnNext.style.display='none';}
+
+  const sc=SCENARIOS.find(s=>s.team===invTeam);
+  updateInvBanner(sc,PROBLEMS[invTeam]);
+
+  // Flash problem block when first revealed
+  if(invStep_n>0){
+    const revealedRoleIdx=INV_ORDER[invStep_n-1];
+    const probDef=PROBLEMS[invTeam];
+    if(probDef&&probDef.ri===revealedRoleIdx){
+      const el=document.getElementById('inv-blk-'+(invStep_n-1));
+      setTimeout(()=>{if(el)el.classList.add('problem-flash');},300);
+      setTimeout(()=>{if(el)el.classList.remove('problem-flash');},4000);
+    }
+  }
+}
+
+function invStep(dir){
+  const max=INV_ORDER.length+1;
+  invStep_n=Math.max(0,Math.min(max,invStep_n+dir));
+  renderInvStep();
+}
+function invRestart(){invStep_n=0;renderInvStep();}
+
+// ─── scenarios UI ────────────────────────────────────────
 function buildScenariosUI(){
   const c=document.getElementById('scenarios-list');
   c.innerHTML=SCENARIOS.map((sc,i)=>`
@@ -340,33 +594,33 @@ function buildScenariosUI(){
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
         <div style="flex:1">
           <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:${sc.color};margin-bottom:4px">${sc.icon} ${sc.title}</div>
-          <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Affected team: <strong style="color:var(--text)">Team ${sc.team}</strong> · Store: ${sc.store}</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Team: <strong style="color:var(--text)">${sc.team}</strong></div>
           <div class="info-box box-blue" style="margin-bottom:0">
-            <div style="font-size:10px;color:var(--blue);letter-spacing:1px;margin-bottom:4px">READ ALOUD TO CLASS</div>
+            <div style="font-size:10px;color:var(--blue);letter-spacing:1px;margin-bottom:4px">📢 READ ALOUD TO CLASS</div>
             <div style="font-size:13px;font-style:italic;line-height:1.6">"${sc.announce}"</div>
           </div>
         </div>
-        <button class="btn btn-sm" style="background:${sc.color};flex-shrink:0" onclick="revealScenario(${i})">Reveal Trace-Back</button>
+        <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0">
+          <button class="btn btn-sm" style="background:${sc.color}" onclick="revealScenario(${i})">Reveal Answer</button>
+          <button class="btn btn-sm btn-red" onclick="openInvestigation('${sc.team}')">🔍 Investigate Team ${sc.team}</button>
+        </div>
       </div>
       <div id="sc-detail-${i}" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
         <div class="info-box box-red">
-          <div style="font-size:10px;color:var(--red);letter-spacing:1px;margin-bottom:4px">TRACE-BACK PATH</div>
-          <div style="font-size:13px;line-height:1.7">${sc.trace}</div>
+          <div style="font-size:10px;color:var(--red);letter-spacing:1px;margin-bottom:4px">ROOT CAUSE</div>
+          <div style="font-size:13px;line-height:1.7">${sc.verdict}</div>
         </div>
         <div class="info-box box-green" style="margin-bottom:0">
-          <div style="font-size:10px;color:var(--green);letter-spacing:1px;margin-bottom:4px">TEACHING INSIGHT</div>
-          <div style="font-size:13px;line-height:1.6">${sc.lesson}</div>
+          <div style="font-size:10px;color:var(--green);letter-spacing:1px;margin-bottom:4px">BLOCKCHAIN'S ROLE</div>
+          <div style="font-size:13px;line-height:1.6">${sc.blockchain}</div>
         </div>
       </div>
     </div>`).join('');
 }
-
 function revealScenario(i){
   const d=document.getElementById('sc-detail-'+i);
-  const card=document.getElementById('sc-'+i);
-  const showing=d.style.display!=='none';
-  d.style.display=showing?'none':'block';
-  card.classList.toggle('revealed',!showing);
+  document.getElementById('sc-'+i).classList.toggle('revealed',d.style.display==='none');
+  d.style.display=d.style.display==='none'?'block':'none';
 }
 
 document.getElementById('inp-rejoin').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');});
